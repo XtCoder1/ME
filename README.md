@@ -8,6 +8,7 @@ Had some time over the weekend to spend, so put together some basic ideas. This 
 The basic idea is a 2 tier design with the fast array of inside price levels with a bitmap indicating presence and a regular red-black tree map for the further away levels. Attention was paid to cache utilization, temporal and spacial locality, code simplicity and readability. Most of the parameters (num fast levels, num symbols, num orders, etc) can be trivially expanded. 
 
 A few thoughts about structure used:
+
 Bitmap:   basic presence logic that can be scaled from 64 to 4096 (2 layers) or 256K (3 layers). Supports circular use case. [bitmap.h, O(1)]
   
 Order:    stores min necessary data in a memory friendly layout with some less used aux data in a separate array. It support double linked list
