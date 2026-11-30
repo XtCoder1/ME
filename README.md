@@ -9,13 +9,17 @@ The basic idea is a 2 tier design with the fast array of inside price levels wit
 
 A few thoughts about structure used:
 Bitmap:   basic presence logic that can be scaled from 64 to 4096 (2 layers) or 256K (3 layers). Supports circular use case. [bitmap.h, O(1)]
+  
 Order:    stores min necessary data in a memory friendly layout with some less used aux data in a separate array. It support double linked list
           usage. This is preferred over e.g. std::link as no need for separate nodes allocation in multitple separate memory locations. [order.h]
+          
 OrderMap: preallocated orders' pool with LIFO objects reuse. [order.h, O(1)]
+
 Side:     uses fast array for the top levels of a book and std::map for the rest of the orders. As most trading volume happens closer the top of 
           the book this approach deals efficiently with the majority of order traffic while simultaneously supporting full order flow. To improve
           the spacial locality by reducing the code footprint the negative prices are used for the BID side. Array/map are dynamically mainatined
           to support the moving market prices. The array is used as circular ring to avoid any movement of levels when the market moves.
           [book.h/cpp, top levels O(1), other levels O(log(N)), orders O(N)]
+          
 Engine:   top level structure that handles incoming requests, dispatching them to books and sending the replies to the clients. [engine.h/cpp]
           
